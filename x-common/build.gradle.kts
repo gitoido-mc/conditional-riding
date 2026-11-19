@@ -1,3 +1,5 @@
+import dev.architectury.plugin.TransformingTask
+
 /*
  * Copyright (c) 2026. gitoido-mc
  * This Source Code Form is subject to the terms of the GNU General Public License v3.0.

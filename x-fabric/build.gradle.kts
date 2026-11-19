@@ -1,3 +1,7 @@
+import org.gradle.kotlin.dsl.assign
+import org.gradle.kotlin.dsl.invoke
+import kotlin.text.set
+
 /*
  * Copyright (c) 2026. gitoido-mc
  * This Source Code Form is subject to the terms of the GNU General Public License v3.0.
@@ -30,11 +34,6 @@ loom {
     }
 }
 
-val shadowCommon = configurations.create("shadowCommon") {
-    isCanBeResolved = true
-    isCanBeConsumed = false
-}
-
 repositories {
     maven("https://maven.fabricmc.net/")
 }
@@ -43,7 +42,6 @@ dependencies {
     modRuntimeOnly(libs.bundles.fabric.dev)
     minecraftServerLibraries(libs.icu4j)
 
-    modImplementation(libs.architectury.fabric)
     modImplementation(libs.fabric.loader)
     modImplementation(libs.fabric.api)
     modImplementation(libs.fabric.kotlin)
@@ -52,19 +50,16 @@ dependencies {
     }
 
     shadowCommon(project(":x-common", configuration = "transformProductionFabric"))
-    project(":x-common", configuration = "namedElements").let {
-        implementation(it)
-        "developmentFabric"(it) { isTransitive = false }
-    }
+    implementation(project(":x-common", configuration = "namedElements"))
 }
 
 tasks {
     shadowJar {
-        configurations = listOf(shadowCommon)
+        configurations = listOf(project.configurations.getByName("shadowCommon"))
 
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
-        archiveBaseName.set("${rootProject.name}-${project.name}")
+        archiveBaseName.set("${rootProject.name}-${project.property("build.sourceset")}")
         archiveVersion.set("${project.version}")
         archiveClassifier.set("shadow")
     }
@@ -72,5 +67,11 @@ tasks {
     remapJar {
         dependsOn(shadowJar)
         inputFile.set(shadowJar.flatMap { it.archiveFile })
+    }
+
+    sourcesJar {
+        val commonSourcesJar = project(":x-common").tasks.named<Jar>("sourcesJar")
+        dependsOn(commonSourcesJar)
+        from(commonSourcesJar.get().archiveFile.map { zipTree(it) })
     }
 }

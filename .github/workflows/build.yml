@@ -1,5 +1,5 @@
 #file: noinspection SpellCheckingInspection
-name: Build and publish project artifacts on platforms
+name: Build and publish project artifacts on platforms and maven
 on:
   release:
     types:
@@ -108,7 +108,7 @@ jobs:
         if: github.event_name != 'release'
         uses: Kira-NT/mc-publish@v3.3
         with:
-          name: "Nightly ${{ steps.version.outputs.MOD_VERSION }}"
+          name: "Conditional Riding Nightly ${{ steps.version.outputs.MOD_VERSION }} for Cobblemon ${{ env.cobblemon }}"
           java: ${{ matrix.java }}
           game-versions: ${{ env.minecraft }}
           loaders: ${{ matrix.loader }}

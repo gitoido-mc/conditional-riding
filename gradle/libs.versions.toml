@@ -19,6 +19,7 @@ mixin-extras = "0.5.4"
 architectury-dev = "1.17-SNAPSHOT"
 architectury-plugin = "3.5-SNAPSHOT"
 architectury-api = "13.0.8"
+xander-manifests = "0.1.5-java21"
 
 # Mod dependencies
 cobblemon = "1.8.3+1.21.1"
@@ -28,8 +29,6 @@ icu4j = "71.1"
 [libraries]
 # Minecraft libraries
 minecraft = { module = "net.minecraft:minecraft", version.ref = "minecraft" }
-architectury-fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury-api" }
-architectury-neoforge = { module = "dev.architectury:architectury-neoforge", version.ref = "architectury-api" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-kotlin" }
@@ -58,6 +57,7 @@ cr-repositories = { id = "cr.repositories-convention" }
 cr-publication = { id = "cr.publication-convention" }
 cr-base = { id = "cr.base-convention" }
 cr-common = { id = "cr.common-convention" }
+ix-manifests = { id = "dev.isxander.mtk.manifests", version.ref = "xander-manifests" }
 
 # Minecraft plugins
 architectury-dev = { id = "dev.architectury.loom-remap", version.ref = "architectury-dev" }

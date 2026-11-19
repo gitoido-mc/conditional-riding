@@ -1,3 +1,5 @@
+import dev.architectury.plugin.TransformingTask
+
 /*
  * Copyright (c) 2026. gitoido-mc
  * This Source Code Form is subject to the terms of the GNU General Public License v3.0.
@@ -7,14 +9,42 @@
 
 plugins {
     id("java")
+    id("java-library")
     alias(libs.plugins.cr.base)
     alias(libs.plugins.cr.publication)
     alias(libs.plugins.architectury.dev)
     alias(libs.plugins.architectury.plugin)
+    alias(libs.plugins.ix.manifests)
 }
+
+architectury {
+    compileOnly()
+}
+
+val isCommon: Property<Boolean> = rootProject.objects.property(Boolean::class)
+isCommon.set(project.path == ":x-common")
+
+val isFabric: Property<Boolean> = rootProject.objects.property(Boolean::class)
+isFabric.set(project.path == ":x-fabric")
+
+val isNeoForge: Property<Boolean> = rootProject.objects.property(Boolean::class)
+isNeoForge.set(project.path == ":x-neoforge")
 
 loom {
     silentMojangMappingsLicense()
+
+    if (!isCommon.get()) {
+        mods {
+            val main = maybeCreate("main")
+            main.sourceSet(project.sourceSets.main.get())
+            main.sourceSet(project(":x-common").sourceSets.main.get())
+        }
+    }
+}
+
+val shadowCommon: Configuration = configurations.create("shadowCommon") {
+    isCanBeResolved = true
+    isCanBeConsumed = false
 }
 
 dependencies {
@@ -22,24 +52,51 @@ dependencies {
     mappings(loom.officialMojangMappings())
 }
 
-tasks {
-    processResources {
-        inputs.property("version", project.version)
+manifests {
+    val common = manifest {
+        modId = project.property("mod_id") as String
+        version = rootProject.version as String
+        displayName = rootProject.property("mod_name") as String
+        description = rootProject.property("mod_description") as String
+        authors = listOf(rootProject.property("mod_author") as String)
+        sourcesUrl = rootProject.property("mod_source") as String
+        issueTrackerUrl = rootProject.property("mod_issues") as String
+        licenses = listOf(rootProject.property("license") as String)
+        iconPath = "icon.png"
 
-        filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml")) {
-            expand(
-                mapOf(
-                    "version" to project.version,
-                    "mod_id" to project.property("mod_id"),
-                    "minecraft_version" to libs.versions.minecraft.get(),
-                    "neoforge_loader_version" to libs.versions.neoforge.loader.get(),
-                    "neoforge_kotlin_version" to libs.versions.neoforge.kotlin.get(),
-                    "fabric_loader_version" to libs.versions.fabric.loader.get(),
-                    "fabric_kotlin_version" to libs.versions.fabric.kotlin.get(),
-                    "fabric_api_version" to libs.versions.fabric.api.get(),
-                    "cobblemon_version" to libs.versions.cobblemon.get().split("+").first()
-                ),
-            )
+        dependency {
+            modId = "minecraft"
+            versionRange("[${libs.versions.minecraft.get()}]")
+            required()
+        }
+        dependency {
+            modId = "cobblemon"
+            versionRange("[${libs.versions.cobblemon.get().split('+').first()},1.9.0)")
+            required()
+        }
+    }
+
+    if (isFabric.get()) {
+        fabricModJson(project.sourceSets.main.get()) {
+            from(common)
+            entrypoint("main", "lol.gito.conditionalriding.fabric.ConditionalRidingFabric", "kotlin")
+        }
+    }
+
+    if (isNeoForge.get()) {
+        neoForgeModsToml(project.sourceSets.main.get()) {
+            from(common)
+            modLoader = "kotlinforforge"
+            loaderVersion = "[${libs.versions.neoforge.kotlin.get()},)"
+        }
+    }
+}
+
+tasks {
+    if (isCommon.get()) {
+        withType(TransformingTask::class).configureEach {
+            archiveBaseName.set("${rootProject.name}-${project.property("build.sourceset")}")
+            archiveVersion.set("${project.version}")
         }
     }
 

@@ -1,3 +1,6 @@
+import org.gradle.kotlin.dsl.assign
+import org.gradle.kotlin.dsl.invoke
+
 /*
  * Copyright (c) 2026. gitoido-mc
  * This Source Code Form is subject to the terms of the GNU General Public License v3.0.
@@ -30,11 +33,6 @@ loom {
     }
 }
 
-val shadowCommon: Configuration = configurations.create("shadowCommon") {
-    isCanBeResolved = true
-    isCanBeConsumed = false
-}
-
 repositories {
     maven("https://hub.spigotmc.org/nexus/content/groups/public/")
     maven("https://thedarkcolour.github.io/KotlinForForge/")
@@ -47,31 +45,21 @@ dependencies {
         exclude("net.neoforged.fancymodloader", "loader")
     }
 
-    modImplementation(libs.architectury.neoforge)
     modImplementation(libs.cobblemon.neoforge) {
         isTransitive = false
     }
 
     shadowCommon(project(":x-common", configuration = "transformProductionNeoForge"))
-    project(":x-common", configuration = "namedElements").let {
-        implementation(it)
-        "developmentNeoForge"(it) { isTransitive = false }
-    }
+    implementation(project(":x-common", configuration = "namedElements"))
 }
 
 tasks {
-    jar {
-        archiveBaseName.set("${rootProject.name}-${project.name}")
-        archiveVersion.set("${rootProject.version}")
-        archiveClassifier.set("dev-slim")
-    }
-
     shadowJar {
-        configurations = listOf(shadowCommon)
+        configurations = listOf(project.configurations.getByName("shadowCommon"))
 
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
-        archiveBaseName.set("${rootProject.name}-${project.name}")
+        archiveBaseName.set("${rootProject.name}-${project.property("build.sourceset")}")
         archiveVersion.set("${project.version}")
         archiveClassifier.set("shadow")
     }
@@ -79,5 +67,11 @@ tasks {
     remapJar {
         dependsOn(shadowJar)
         inputFile.set(shadowJar.flatMap { it.archiveFile })
+    }
+
+    sourcesJar {
+        val commonSourcesJar = project(":x-common").tasks.named<Jar>("sourcesJar")
+        dependsOn(commonSourcesJar)
+        from(commonSourcesJar.get().archiveFile.map { zipTree(it) })
     }
 }

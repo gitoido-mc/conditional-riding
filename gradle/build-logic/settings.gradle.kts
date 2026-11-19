@@ -14,6 +14,7 @@ dependencyResolutionManagement {
         maven("https://maven.fabricmc.net/")
         maven("https://maven.neoforged.net/releases")
         maven("https://maven.su5ed.dev/releases")
+        maven("https://maven.cobbled-creators.org/releases/")
     }
 }
 
