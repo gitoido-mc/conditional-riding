@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on modified [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [ZeroVer](https://0ver.org).
 
+## [0.2.2] - 2026-12-07
+
+### <!-- 0 --> Features
+- Added benched move type requirement
+- Added benched move requirement
+
 ## [0.2.0] - 2026-10-26
 
 ### <!-- 0 --> Features
@@ -53,11 +59,11 @@ and this project adheres to [ZeroVer](https://0ver.org).
 ## [0.1.2] - 2026-03-20
 
 ### <!-- 0 --> Features
-- Added negation option to ruleset in [#3](https://github.com/gitoido-mc/conditional-riding/pull/3)
-- Config to show messages in hotbar in [#2](https://github.com/gitoido-mc/conditional-riding/pull/2)
+- Added negation option to ruleset
+- Config to show messages in hotbar
 
 ### <!-- 3 --> Optimizations
-- Change luckperms dep to cobblemon platform-agnostic permissionValidator in [#1](https://github.com/gitoido-mc/conditional-riding/pull/1)
+- Change luckperms dep to cobblemon platform-agnostic permissionValidator
 
 ## [0.1.0] - 2026-03-19
 
@@ -67,6 +73,7 @@ and this project adheres to [ZeroVer](https://0ver.org).
 ### New Contributors
 * @gitoido made their first contribution
 
+[0.2.2]: https://github.com/gitoido-mc/conditional-riding/compare/v0.2.1...0.2.2
 [0.2.0]: https://github.com/gitoido-mc/conditional-riding/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/gitoido-mc/conditional-riding/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/gitoido-mc/conditional-riding/compare/v0.1.3...v0.1.4
