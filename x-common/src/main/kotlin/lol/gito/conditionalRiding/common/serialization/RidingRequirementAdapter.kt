@@ -45,6 +45,7 @@ import lol.gito.conditionalRiding.common.ConditionalRiding
 import lol.gito.conditionalRiding.common.requirement.AllRequirement
 import lol.gito.conditionalRiding.common.requirement.AnyRequirement
 import lol.gito.conditionalRiding.common.requirement.BenchedMoveRequirement
+import lol.gito.conditionalRiding.common.requirement.BenchedMoveTypeRequirement
 import lol.gito.conditionalRiding.common.requirement.CosmeticItemRequirement
 import lol.gito.conditionalRiding.common.requirement.MarkObtainedRequirement
 import lol.gito.conditionalRiding.common.requirement.MinimalHpPercentRequirement
@@ -78,6 +79,7 @@ object RidingRequirementAdapter : RequirementAdapter {
         this.registerType(MoveSetRequirement.ADAPTER_VARIANT, MoveSetRequirement::class)
         this.registerType(BenchedMoveRequirement.ADAPTER_VARIANT, BenchedMoveRequirement::class)
         this.registerType(MoveTypeRequirement.ADAPTER_VARIANT, MoveTypeRequirement::class)
+        this.registerType(BenchedMoveTypeRequirement.ADAPTER_VARIANT, BenchedMoveTypeRequirement::class)
         this.registerType(PartyMemberRequirement.ADAPTER_VARIANT, PartyMemberRequirement::class)
         this.registerType(TimeRangeRequirement.ADAPTER_VARIANT, TimeRangeRequirement::class)
         this.registerType(LevelRequirement.ADAPTER_VARIANT, LevelRequirement::class)
